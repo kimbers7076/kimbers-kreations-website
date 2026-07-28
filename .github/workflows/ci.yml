@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  DJANGO_SETTINGS_MODULE: config.settings.test
+  DJANGO_SECRET_KEY: ci-only-not-a-secret
+  DJANGO_ALLOWED_HOSTS: testserver,localhost,127.0.0.1
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://testserver
+  POSTGRES_DB: kimbers_kreations
+  POSTGRES_TEST_DB: test_kimbers_kreations
+  POSTGRES_USER: kimbers_kreations
+  POSTGRES_PASSWORD: ci-only-not-a-secret
+  POSTGRES_HOST: 127.0.0.1
+  POSTGRES_PORT: "5432"
+  POSTGRES_SSLMODE: disable
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: kimbers_kreations
+          POSTGRES_USER: kimbers_kreations
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kimbers_kreations -d kimbers_kreations"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: true
+          version: "0.11.32"
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Verify lockfile
+        run: uv lock --check
+
+      - name: Check Python formatting
+        run: uv run ruff format --check .
+
+      - name: Lint Python
+        run: uv run ruff check .
+
+      - name: Check Django templates
+        run: uv run djlint templates --check
+
+      - name: Type-check
+        run: uv run mypy .
+
+      - name: Run Django system checks
+        run: uv run python manage.py check --settings=config.settings.test
+
+      - name: Verify migrations are committed
+        run: >-
+          uv run python manage.py makemigrations --check --dry-run
+          --settings=config.settings.test
+
+      - name: Run tests
+        run: uv run pytest

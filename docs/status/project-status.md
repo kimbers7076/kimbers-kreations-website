@@ -18,13 +18,22 @@ Phase 1 — governed project foundation.
 - Strong preference for hosting neutrality
 - Stripe-hosted Checkout and S3-compatible media in later phases
 
-## In progress
+## Implemented
 
 - Repository governance
 - Environment-specific settings
 - PostgreSQL local services
 - Baseline health check, test, static checks, and CI
 - Foundation documentation
+
+## Verification
+
+- Lockfile, formatting, linting, type checking, template checks, Django system
+  checks, Compose YAML parsing, WSGI application loading, and the
+  database-unavailable health path have been verified locally.
+- Docker and PostgreSQL are not installed on the current host. Compose startup,
+  migrations, the ready health response, and the complete PostgreSQL-backed
+  test suite remain to be run when that prerequisite is available.
 
 ## Not started
 
@@ -37,3 +46,6 @@ storefront feature has been implemented.
 - Media remains local-only until the media-storage phase.
 - No production email, background work, monitoring, or analytics exists.
 - Branding, content, business rules, and policies remain unapproved.
+- The current supported Wagtail/treebeard combination emits two forward-looking
+  Treebeard 6 manager warnings. Treebeard is locked below version 6 through
+  Wagtail's dependency constraints; the warnings are not silenced.
