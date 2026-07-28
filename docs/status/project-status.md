@@ -28,12 +28,11 @@ Phase 1 — governed project foundation.
 
 ## Verification
 
-- Lockfile, formatting, linting, type checking, template checks, Django system
-  checks, Compose YAML parsing, WSGI application loading, and the
-  database-unavailable health path have been verified locally.
-- Docker and PostgreSQL are not installed on the current host. Compose startup,
-  migrations, the ready health response, and the complete PostgreSQL-backed
-  test suite remain to be run when that prerequisite is available.
+- The complete baseline passes locally: lockfile validation, formatting,
+  linting, template checks, strict type checking, and Django system checks.
+- Docker Compose startup, PostgreSQL health, migrations, the live ready health
+  response, and the complete PostgreSQL-backed test suite have been verified.
+- The test suite passes under the test settings with 100% statement coverage.
 
 ## Not started
 
