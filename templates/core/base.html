@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="Kimbers Kreations handmade-jewelry storefront.">
+    <title>
+      {% block title %}
+        Kimbers Kreations
+      {% endblock title %}
+    </title>
+    <link rel="stylesheet" href="{% static 'core/css/storefront.css' %}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark"
+           href="{% url 'core:home' %}"
+           aria-label="Kimbers Kreations home">Kimbers Kreations</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:home' %}"
+                 {% if current_page == "home" %}aria-current="page"{% endif %}>Home</a>
+            </li>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:shop' %}"
+                 {% if current_page == "shop" %}aria-current="page"{% endif %}>Shop</a>
+            </li>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:custom-orders' %}"
+                 {% if current_page == "custom-orders" %}aria-current="page"{% endif %}>Custom Orders</a>
+            </li>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:order-status' %}"
+                 {% if current_page == "order-status" %}aria-current="page"{% endif %}>Order Status</a>
+            </li>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:about' %}"
+                 {% if current_page == "about" %}aria-current="page"{% endif %}>About</a>
+            </li>
+            <li>
+              <a class="nav-link"
+                 href="{% url 'core:contact' %}"
+                 {% if current_page == "contact" %}aria-current="page"{% endif %}>Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      {% block main %}
+      {% endblock main %}
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p class="footer-name">Kimbers Kreations</p>
+        <p>Handcrafted jewelry storefront in development.</p>
+      </div>
+    </footer>
+  </body>
+</html>

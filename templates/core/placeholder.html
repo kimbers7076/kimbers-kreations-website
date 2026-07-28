@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}
+  {{ page_title }} | Kimbers Kreations
+{% endblock title %}
+{% block main %}
+  <!-- Temporary destination content. Replace only when the named capability
+       and its approved business content are implemented. -->
+  <section class="placeholder-hero" aria-labelledby="page-title">
+    <div class="shell placeholder-inner">
+      <p class="eyebrow">Page placeholder</p>
+      <h1 id="page-title">{{ page_title }}</h1>
+      <p>{{ placeholder_message }}</p>
+      <a class="button button-light" href="{% url 'core:home' %}">Return home</a>
+    </div>
+  </section>
+{% endblock main %}

@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}
+{% block title %}
+  Kimbers Kreations | Handmade Jewelry
+{% endblock title %}
+{% block main %}
+  <!-- Temporary Phase 2 copy and visual structure. Replace only with approved
+       business content and imagery in later authorized phases. -->
+  <section class="hero" aria-labelledby="home-title">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Handcrafted jewelry</p>
+        <h1 id="home-title">Kimbers Kreations</h1>
+        <p class="hero-introduction">
+          A welcoming place to discover handcrafted jewelry and, as the
+          storefront grows, learn how to request a custom creation.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-light" href="{% url 'core:shop' %}">Visit the shop</a>
+          <a class="button button-outline" href="{% url 'core:custom-orders' %}">Custom orders</a>
+        </div>
+      </div>
+      <aside class="availability-card" aria-labelledby="availability-title">
+        <p class="card-kicker">Storefront preview</p>
+        <h2 id="availability-title">A storefront taking shape</h2>
+        <p>
+          The foundation is ready. Shopping, custom-order, and order-status
+          features will arrive in later project phases.
+        </p>
+        <dl class="status-list">
+          <div>
+            <dt>Available now</dt>
+            <dd>
+              Homepage and navigation
+            </dd>
+          </div>
+          <div>
+            <dt>Coming later</dt>
+            <dd>
+              Catalog and customer features
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+  <section class="storefront-section" aria-labelledby="explore-title">
+    <div class="shell">
+      <div class="section-heading">
+        <p class="eyebrow eyebrow-dark">Explore</p>
+        <h2 id="explore-title">The storefront, clearly organized</h2>
+        <p>
+          These destinations are available as safe placeholders while their
+          complete features are developed.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <p class="placeholder-label">Coming later</p>
+          <h3>Shop</h3>
+          <p>Product browsing will appear here when the catalog phase is implemented.</p>
+          <a href="{% url 'core:shop' %}">Open shop placeholder</a>
+        </article>
+        <article class="feature-card">
+          <p class="placeholder-label">Coming later</p>
+          <h3>Custom Orders</h3>
+          <p>The custom-order request experience is planned for a later phase.</p>
+          <a href="{% url 'core:custom-orders' %}">Open custom-orders placeholder</a>
+        </article>
+        <article class="feature-card">
+          <p class="placeholder-label">Coming later</p>
+          <h3>Order Status</h3>
+          <p>Order-status access will be added with order and fulfillment work.</p>
+          <a href="{% url 'core:order-status' %}">Open order-status placeholder</a>
+        </article>
+      </div>
+    </div>
+  </section>
+{% endblock main %}
