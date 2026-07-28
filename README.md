@@ -6,7 +6,9 @@ This project will provide a warm, welcoming, and photo-focused shopping experien
 
 ## Project status
 
-The governed Phase 1 foundation is complete. The architecture and technology stack are implemented and verified, but the storefront and commerce features have not yet been implemented.
+The governed Phase 1 foundation is complete. Phase 2 now includes the first
+responsive public homepage and accessible navigation. Catalog and commerce
+features have not yet been implemented.
 
 Product catalog, commerce, customer accounts, custom orders, and final storefront design remain intentionally out of scope until their phases are authorized.
 

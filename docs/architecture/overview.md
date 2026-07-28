@@ -32,7 +32,8 @@ Phase 1 runtime.
 ## Foundation modules
 
 - `config`: environment-specific Django configuration and top-level routing.
-- `apps.core`: shared foundational behavior, currently the health endpoint.
+- `apps.core`: the shared public shell, safe placeholder destinations, and
+  health endpoint.
 
 Future business modules will be created only when their phase begins. Planned
 names in roadmap documents are not an instruction to create empty packages.
